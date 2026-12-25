@@ -18,6 +18,7 @@ InkyPi is an open-source, customizable E-Ink display powered by a Raspberry Pi. 
 
 - Image Upload: Upload and display any image from your browser
 - Daily Newspaper/Comic: Show daily comics and front pages of major newspapers from around the world
+- Today at a Glance: Weather, plain-language advice and daily facts on one page
 - AI & Security News: A calm daily page of AI news, security headlines and cool new releases
 - Clock: Customizable clock faces for displaying time
 - AI Image/Text: Generate images and dynamic text from prompts using OpenAI's models

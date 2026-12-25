@@ -1,0 +1,53 @@
+{% extends "plugin.html" %}
+
+{% block content %}
+<div class="today {% if vertical %}vertical{% endif %}">
+    <div class="header">
+        <div class="date">{{ date }}</div>
+        <div class="place">{{ place }} · {{ updated }}</div>
+    </div>
+
+    <div class="now">
+        <img class="now-icon" src="{{ icon }}">
+        <div class="temperature">{{ temperature }}</div>
+        <div class="summary">
+            <div class="condition">{{ condition }}</div>
+            <div>Feels like {{ feels_like }}</div>
+            <div><span class="high">{{ high }}</span> / <span class="low">{{ low }}</span></div>
+        </div>
+        <div class="tips">
+            {% for tip in tips %}<div class="tip">{{ tip }}</div>{% endfor %}
+        </div>
+    </div>
+
+    <div class="strip">
+        {% for hour in hours %}
+        <div class="cell">
+            <div class="cell-label">{{ hour.time }}</div>
+            <img src="{{ hour.icon }}">
+            <div class="cell-value">{{ hour.temperature }}</div>
+            <div class="rain {% if hour.rain >= 50 %}likely{% endif %}">{{ hour.rain }}%</div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="days">
+        {% for day in days %}
+        <div class="day">
+            <div class="cell-label">{{ day.name }}</div>
+            <img src="{{ day.icon }}">
+            <div>
+                <div><span class="high">{{ day.high }}</span> / <span class="low">{{ day.low }}</span></div>
+                <div class="rain {% if day.rain >= 50 %}likely{% endif %}">{{ day.rain }}% rain</div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="facts">
+        {% for name, value in facts %}
+        <div><span class="fact-name">{{ name }}</span> <b>{{ value }}</b></div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
