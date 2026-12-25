@@ -1,0 +1,26 @@
+{% extends "plugin.html" %}
+
+{% block content %}
+<div class="news {% if vertical %}vertical{% endif %} {% if rows > 6 %}dense{% endif %}"
+     style="--rows: {{ rows }}; --sections: {{ sections | length }}; --font-scale: {{ font_scale }};">
+    <div class="header">
+        <div class="title">{{ title }}</div>
+        <div class="date">{{ date }}</div>
+    </div>
+    {% for section in sections %}
+    <div class="section {{ section.id }}" style="flex-grow: {{ section['items'] | length or 1 }};">
+        <div class="label">{{ section.label }}</div>
+        <div class="items">
+            {% for item in section['items'] %}
+            <div class="item">
+                <div class="headline">{{ item.title }}</div>
+                <div class="meta">{{ item.source }} · {{ item.day }}</div>
+            </div>
+            {% else %}
+            <div class="item"><div class="meta">Nothing new this week</div></div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

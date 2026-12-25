@@ -1,0 +1,39 @@
+<div class="form-group">
+    <div class="form-group">
+        <label for="title" class="form-label">Title:</label>
+        <input type="text" id="title" name="title" placeholder="AI &amp; Security" class="form-input">
+    </div>
+    <div class="form-group nowrap">
+        <label for="fontSize" class="form-label">Font Size:</label>
+        <select id="fontSize" name="fontSize" class="form-input">
+            <option value="small">Small</option>
+            <option value="normal" selected>Normal</option>
+            <option value="large">Large</option>
+        </select>
+    </div>
+</div>
+<div class="form-group">
+    {% for id, label in [("aiCount", "AI"), ("securityCount", "Security"), ("releasesCount", "New & cool")] %}
+    <div class="form-group nowrap">
+        <label for="{{ id }}" class="form-label">{{ label }}:</label>
+        <select id="{{ id }}" name="{{ id }}" class="form-input">
+            <option value="0">Hide</option>
+            <option value="1">1 headline</option>
+            <option value="2" selected>2 headlines</option>
+            <option value="3">3 headlines</option>
+        </select>
+    </div>
+    {% endfor %}
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (loadPluginSettings) {
+            document.getElementById('title').value = pluginSettings.title || '';
+            document.getElementById('fontSize').value = pluginSettings.fontSize || 'normal';
+            ['aiCount', 'securityCount', 'releasesCount'].forEach(id => {
+                document.getElementById(id).value = pluginSettings[id] || '2';
+            });
+        }
+    });
+</script>
